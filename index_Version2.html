@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eCommerce Product Listing Generator | AI Powered</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🚀 eCommerce Listing Generator</h1>
+            <p>AI-Powered SEO-Optimized Product Listings</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Side - Form -->
+            <div class="form-section">
+                <h2>📝 Enter Product Details</h2>
+                
+                <form id="listingForm">
+                    <!-- Product Name -->
+                    <div class="form-group">
+                        <label for="productName">Product Name *</label>
+                        <input 
+                            type="text" 
+                            id="productName" 
+                            placeholder="e.g., Portable Wireless Speaker"
+                            required
+                        >
+                    </div>
+
+                    <!-- Country -->
+                    <div class="form-group">
+                        <label for="country">Country *</label>
+                        <select id="country" required>
+                            <option value="">Select Country</option>
+                            <option value="USA">🇺🇸 USA</option>
+                            <option value="UK">🇬🇧 UK</option>
+                            <option value="India">🇮🇳 India</option>
+                            <option value="Canada">🇨🇦 Canada</option>
+                            <option value="Australia">🇦🇺 Australia</option>
+                            <option value="Germany">🇩🇪 Germany</option>
+                            <option value="France">🇫🇷 France</option>
+                            <option value="Japan">🇯🇵 Japan</option>
+                        </select>
+                    </div>
+
+                    <!-- Platform -->
+                    <div class="form-group">
+                        <label for="platform">Platform *</label>
+                        <select id="platform" required>
+                            <option value="">Select Platform</option>
+                            <option value="Amazon">Amazon</option>
+                            <option value="eBay">eBay</option>
+                            <option value="TikTok Shop">TikTok Shop</option>
+                            <option value="Shopify">Shopify</option>
+                        </select>
+                    </div>
+
+                    <!-- Product Description/Features -->
+                    <div class="form-group">
+                        <label for="productFeatures">Key Features (Optional)</label>
+                        <textarea 
+                            id="productFeatures" 
+                            placeholder="e.g., Waterproof, 20 hours battery, Bluetooth 5.0"
+                            rows="4"
+                        ></textarea>
+                    </div>
+
+                    <!-- API Key -->
+                    <div class="form-group api-key-group">
+                        <label for="apiKey">Google Gemini API Key *</label>
+                        <input 
+                            type="password" 
+                            id="apiKey" 
+                            placeholder="Paste your API key here"
+                            required
+                        >
+                        <small>Get free API key: <a href="https://makersuite.google.com/app/apikey" target="_blank">makersuite.google.com</a></small>
+                    </div>
+
+                    <!-- Button -->
+                    <button type="submit" class="btn-generate" id="generateBtn">
+                        ✨ Generate Listing
+                    </button>
+                </form>
+
+                <!-- History Section -->
+                <div class="history-section">
+                    <h3>📋 Recent Listings</h3>
+                    <div id="historyList" class="history-list">
+                        <p class="empty-history">No listings yet</p>
+                    </div>
+                    <button class="btn-clear-history" id="clearHistoryBtn">Clear History</button>
+                </div>
+            </div>
+
+            <!-- Right Side - Output -->
+            <div class="output-section">
+                <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Generating your listing...</p>
+                </div>
+
+                <div id="outputContent" style="display: none;">
+                    <div class="output-header">
+                        <h2>📊 Your SEO-Optimized Listing</h2>
+                        <button class="btn-copy-all" id="copyAllBtn">📋 Copy All</button>
+                    </div>
+
+                    <!-- SEO Title -->
+                    <div class="output-box">
+                        <h3>1️⃣ SEO Title</h3>
+                        <p class="char-count"><span id="titleCount">0</span>/180 characters</p>
+                        <div class="output-text" id="seoTitle"></div>
+                        <button class="btn-copy" onclick="copyText('seoTitle')">Copy</button>
+                    </div>
+
+                    <!-- Bullet Points -->
+                    <div class="output-box">
+                        <h3>2️⃣ Bullet Points (5)</h3>
+                        <ul class="bullet-points" id="bulletPoints"></ul>
+                        <button class="btn-copy" onclick="copyText('bulletPoints')">Copy</button>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="output-box">
+                        <h3>3️⃣ Product Description</h3>
+                        <p class="char-count"><span id="descCount">0</span>/300 words</p>
+                        <div class="output-text" id="description"></div>
+                        <button class="btn-copy" onclick="copyText('description')">Copy</button>
+                    </div>
+
+                    <!-- Keywords -->
+                    <div class="output-box">
+                        <h3>4️⃣ Search Keywords</h3>
+                        <div class="output-text keywords-box" id="keywords"></div>
+                        <button class="btn-copy" onclick="copyText('keywords')">Copy</button>
+                    </div>
+
+                    <!-- Tone -->
+                    <div class="output-box">
+                        <h3>5️⃣ Recommended Tone</h3>
+                        <div class="output-text" id="tone"></div>
+                    </div>
+
+                    <!-- Download Button -->
+                    <button class="btn-download" id="downloadBtn">📥 Download as Text</button>
+                </div>
+
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>💡 Tip: Use this tool to generate SEO-optimized listings for any eCommerce platform</p>
+            <p>⚠️ Always review AI-generated content before publishing</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
